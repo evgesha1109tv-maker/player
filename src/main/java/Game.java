@@ -1,11 +1,13 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Game {
-    List<Player> players = new ArrayList<>();
+    private Map<String, Player> players = new HashMap<>();
 
     public void registed(Player player) {
-        players.add(player);
+        players.put(player.getName(), player);
     }
 
     public int round(String playerName1, String playerName2) {
@@ -26,11 +28,6 @@ public class Game {
     }
 
     private Player findByName(String playerName) {
-        for (Player player : players) {
-            if (player.getName().equals(playerName)) {
-                return player;
-            }
-        }
-        return null;
+        return players.get(playerName);
     }
 }
